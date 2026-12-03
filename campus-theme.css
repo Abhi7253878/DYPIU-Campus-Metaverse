@@ -1,0 +1,186 @@
+/* Navy, slate and cyan frame the original pixel-art scenes. */
+:root{
+  color-scheme:dark;
+  color:#e9f1ff;
+  background:#0e1727;
+  --muted:#a8b8cd;
+  --border:#344a65;
+  --control-ink:#d3e8fa;
+  --control-paper:#22334a;
+  --lime:#8ae4d2;
+}
+.app{color:#e9f1ff}
+.app header h1{
+  color:#eef7ff;background:#213f6a;border-color:#597aa1;
+  box-shadow:inset 0 0 0 2px #2b5387,0 2px #090f1b99;
+}
+.app .world-panel,.app .side-card{background:#17253a;border-color:#344a65}
+.app .world-footer,.app .panel-title{
+  color:#d9e8f8;background:#1c2d45;border-color:#344a65;box-shadow:none;
+}
+.app .panel-title h2,.app .world-guidance{color:#e6f0ff}
+.app .quiet,.app .presets button,.app .time-field input,.app .clock-controls select{
+  background:#23374f;color:#edf7ff;border-color:#456581;
+}
+.app .quiet:hover,.app .presets button:hover{background:#354f69;color:#fff}
+.app .primary{
+  color:#09252a;background:#86e2ce;border:1px solid #9befdd;
+}
+.app .primary:hover{background:#abf0df}
+.app .watch-time,.app footer,.app .controls-keyboard{color:#a9c6e3}
+.app kbd{color:#edf7ff;background:#2a4261;border-color:#5f7897}
+.app .watch .dial{color-scheme:dark}
+.app .header-time{background:#29486d;border-color:#6588b1;color:#f1f9ff}
+.app .mission,.app .pickup{background:#223b51;border-color:#456581;color:#eef7ff}
+.app .mission.done,.app .pickup b,.app .completion-result>strong{color:#95ecd2}
+.app .game-dialog{
+  color:#eaf4ff;background:#182a42;border-color:#597ba0;
+  box-shadow:inset 0 0 0 2px #273f5c,0 12px 35px #050b14ad;
+}
+.app .game-dialog::backdrop{background:#061124b8}
+.app .touch-pad button{background:#233953;border-color:#577594;color:#ecf6ff}
+.app .teacher-prompt{background:#22364d;border-color:#6886a4;color:#f3f9ff}
+.app .forecast-chart span{background:#82d9cd}
+.map-viewport{background:#111e31}
+
+/* The new AIML scene uses cutout fixtures around a clear central aisle. */
+.room-view .room-j{
+  border-color:#3b587d;
+  background-color:#ddc4a9;
+  background-image:
+    repeating-linear-gradient(0deg,#80674543 0 1px,transparent 2px 27px),
+    repeating-linear-gradient(90deg,#80674543 0 1px,transparent 2px 27px);
+}
+.room-view .room-j .back-wall{
+  height:32%;
+  border-bottom:5px solid #4e6c90;
+  background:linear-gradient(0deg,#aa896f 0 10%,#e6ceb7 11% 85%,#6d89ac 86%);
+}
+.room-view .room-j .aiml-title-art{top:2%;left:39%;width:23%;z-index:2}
+.room-view .room-j .aiml-board{
+  width:19%;left:32%;top:25%;outline:0;z-index:1;
+}
+.room-view .room-j .aiml-topics{width:15%;left:62%;top:35%}
+.room-view .room-j .aiml-shelves{width:7%;left:21%;top:32%}
+.room-view .room-j .aiml-glass{left:8%;width:6%;top:24%}
+.room-view .room-j .aiml-door{right:8%;top:27%;width:5.2%;bottom:auto;outline:0}
+.room-view .room-j .study-desk{
+  width:12%;height:6.5%;
+  background:repeating-linear-gradient(90deg,#c28653 0 16px,#d3955a 17px 18px);
+  border-color:#67462f;box-shadow:0 4px #735237;
+}
+.room-view .room-j .desk-seat{display:none}
+.room-view .room-j .notebook{left:10%;width:25%}
+.room-view .room-j .pencil{left:40%}
+.desk-laptop{
+  position:absolute;right:12%;top:15%;width:27%;height:48%;
+  background:linear-gradient(#8ed0ed 0 64%,#536a82 65%);
+  border:1px solid #354657;
+}
+.room-view .room-j .room-rug{background:#315680;border-color:#9eb5cf}
+.room-view .room-j .presentation-slide{left:32%;top:10%;width:19%;height:20%}
+
+/* Reference Cafeteria 1 has a long serving counter and a wide dining hall. */
+.room-view .room-big .back-wall{
+  height:32%;border-bottom-color:#536e90;background:linear-gradient(0deg,#bb865e 0 9%,#e9c8a3 10% 88%,#506f98 89%);
+}
+.cafe-reference-title{left:35%;top:1%;width:30%;z-index:1}
+.cafe-reference-menu{left:23%;top:30%;width:54%}
+.cafe-reference-kitchen{left:22%;top:56%;width:56%}
+.cafe-reference-fridge{left:79%;top:33%;width:5%}
+.cafe-reference-poster{right:5%;top:28%;width:6%}
+.cafe-reference-sofa{left:9%;top:58%;width:10%}
+.cafe-reference-shutter{inset:55% 22% 7%;z-index:2}
+.room-view .room-big .cafe-service-desk{
+  width:64%;top:37%;background:repeating-linear-gradient(90deg,#b97d55 0 26px,#d29657 27px 28px);
+  border-color:#365470;
+}
+.room-view .room-big .cafe-queue-lane{left:26%;width:48%;top:45%;height:12%;border-color:#ab513a}
+.room-view .room-big .dining-table{width:12%;border-radius:9%}
+
+/* Other rooms use different circulation and seating, not just palette swaps. */
+.garden-planter,.booth-partitions,.cafe-reading-shelf{position:absolute;pointer-events:none}
+.garden-planter{
+  inset:63% auto auto 43%;width:14%;height:7%;border:2px solid #5e6346;
+  background:#af925b;display:flex;justify-content:space-around;align-items:center;
+}
+.garden-planter i{
+  width:18%;aspect-ratio:1;background:#579456;border:2px solid #365f43;border-radius:40%;
+  box-shadow:inset 2px 2px #8bbd6a;
+}
+.booth-partitions{inset:49% 2% 17%;display:flex;justify-content:space-between}
+.booth-partitions i{
+  width:7%;border:2px solid #5f3e50;
+  background:repeating-linear-gradient(#9c687e 0 15%,#71485d 16% 18%);
+}
+.room-view .room-cblock .dining-table{height:5.7%;width:11%}
+.cafe-reading-shelf{
+  right:3%;top:51%;width:5%;height:33%;display:grid;
+  align-content:space-around;padding:2px;border:2px solid #483e32;background:#926e52;
+}
+.cafe-reading-shelf i{height:5px;background:repeating-linear-gradient(90deg,#d7ae73 0 4px,#456878 5px 8px,#994b42 9px 11px)}
+.room-view .room-arch .dining-table{width:13%;height:7%}
+@media(max-width:510px){
+  .room-view .room-j .aiml-board{width:21%;left:30%;top:29%}
+  .room-view .room-j .aiml-shelves{top:33%}
+  .room-view .room-j .study-desk{height:6%}
+}
+.app .time-field,.app .watch-readout,.app .crowd-label,.app .side-card > small{color:#b8cbe2}
+.app .side-card h2,.app .clock-controls label{color:#e9f1ff}
+
+/* Cafeteria 1 room framing follows the supplied in-game screenshot. */
+.room-view .room-big{
+  aspect-ratio:1085/608;
+  container-type:inline-size;
+  border-width:3px 8px 7px 3px;
+  --floor-light:#e0bb91;
+  --floor-dark:#c89c75;
+  background-image:
+    linear-gradient(90deg,#7b563950 0 1px,transparent 1px),
+    linear-gradient(0deg,#7b563950 0 1px,transparent 1px),
+    repeating-conic-gradient(var(--floor-light) 0% 25%,var(--floor-dark) 0% 50%);
+  background-size:4.55% 8.12%,4.55% 8.12%,9.1% 16.24%;
+}
+.room-view .room-big .back-wall{
+  height:31%;
+  background:linear-gradient(0deg,#b8805c 0 9%,#e9c8a3 10% 91%,#486a90 92%);
+}
+.room-view .room-big .cafe-reference-title{left:34.8%;width:29%;top:-1%}
+.room-view .room-big .cafe-reference-menu{left:22.9%;top:27%;width:53.2%}
+.room-view .room-big .cafe-reference-kitchen{left:22%;top:53%;width:55%}
+.room-view .room-big .cafe-reference-fridge{left:78%;top:30%;width:4.8%}
+.room-view .room-big .cafe-reference-poster{right:5.3%;top:26%;width:5.8%}
+.room-view .room-big .cafe-reference-sofa{left:9%;top:55%;width:10%}
+.room-view .room-big .cafe-service-desk{
+  left:49.2%;top:36.5%;width:63%;height:11%;
+}
+.room-view .room-big .counter-spot{
+  z-index:4;
+  width:18.6%;min-height:13%;
+  padding:4px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.25cqw;background:#72321f;border:clamp(2px,.4cqw,5px) solid #ecac68;color:#fff2d7;
+  border-radius:7px;
+  font-size:clamp(9px,1.15cqw,15px);
+  box-shadow:0 4px #532719,inset 0 0 0 1px #9e5733;
+}
+.room-view .room-big .counter-spot:hover{background:#8c4328}
+.room-view .room-big .cafe-queue-lane{
+  left:26%;width:47.3%;top:44.2%;height:12%;border:2px dashed #a14c36;
+}
+.room-view .room-big .cafe-queue-lane i{display:none}
+.room-view .room-big .room-rug{
+  left:40%;right:40%;bottom:4%;height:11%;
+  background:#a84e2e;border:3px double #f1ad70;
+}
+.room-view .room-big .exit{
+  width:16%;height:10.4%;min-height:0;left:49.2%!important;top:93.2%!important;
+  background:#71321f;border:2px solid #f1ad70;border-radius:6px;
+  font-size:clamp(8px,1.8cqw,21px);box-shadow:0 3px #492519;
+}
+.after-dark .cafe-reference-kitchen,.after-dark .interior-art.aiml-title-art{filter:brightness(.82)}
+
+.room-view .cafe-room .counter-timing{
+  display:grid;gap:2px;padding:5px 8px;line-height:1.15;white-space:nowrap;
+}
+.counter-timing strong{font-size:1.2em;font-variant-numeric:tabular-nums}
+.counter-timing span{font-size:.86em}

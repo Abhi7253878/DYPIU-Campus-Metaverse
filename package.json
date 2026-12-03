@@ -1,0 +1,1 @@
+{"name":"dypiu-campus","version":"1.0.0","private":true,"type":"module","scripts":{"data":"python cafeteria.py","predev":"npm run data","dev":"vite","prebuild":"npm run data","build":"vite build --base ./","preview":"vite preview"},"dependencies":{"react":"^19.0.0","react-dom":"^19.0.0","zustand":"^5.1.0"},"devDependencies":{"vite":"^7.0.0"}}

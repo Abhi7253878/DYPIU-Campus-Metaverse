@@ -1,0 +1,198 @@
+/* Each café shares the game coordinates and uses its own material palette. */
+.room-view .cafe-room{
+  --ink:#432f27;
+  --cream:#fff2d0;
+  --accent:#b24f31;
+  --accent-dark:#733522;
+  --highlight:#f3a85b;
+  --wall-tile:#efd9ad;
+  --floor-light:#dbb68a;
+  --floor-dark:#bd936b;
+  --wood:#bd7647;
+  --seat:#a84c33;
+  background-color:var(--floor-light);
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 23px,#563d302b 24px 25px),
+    repeating-linear-gradient(0deg,transparent 0 23px,#563d302b 24px 25px),
+    repeating-conic-gradient(var(--floor-light) 0% 25%,var(--floor-dark) 0% 50%);
+  background-size:25px 25px,25px 25px,50px 50px;
+  border-color:var(--ink);
+}
+.room-view .room-garden{
+  --ink:#2e4839;--accent:#48805b;--accent-dark:#30533c;--highlight:#e8bd5e;
+  --wall-tile:#e3e7bc;--floor-light:#e0d8a8;--floor-dark:#c1c995;
+  --wood:#a9784c;--seat:#547f58;
+}
+.room-view .room-cblock{
+  --ink:#4b3340;--accent:#83516c;--accent-dark:#5f3b55;--highlight:#dd9a63;
+  --wall-tile:#ebd4c6;--floor-light:#e1bfa4;--floor-dark:#c8a599;
+  --wood:#ae754f;--seat:#83516c;
+}
+.room-view .room-arch{
+  --ink:#304252;--accent:#436780;--accent-dark:#304e64;--highlight:#dfaf66;
+  --wall-tile:#e4d8bd;--floor-light:#d9c8ab;--floor-dark:#bdb7a9;
+  --wood:#886247;--seat:#527487;
+}
+.room-view .cafe-room .back-wall{
+  border-bottom:5px solid var(--ink);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 31px,#45342a15 32px 33px),
+    repeating-linear-gradient(0deg,transparent 0 23px,#45342a21 24px 25px),
+    linear-gradient(0deg,var(--accent-dark) 0 8%,var(--wall-tile) 9%);
+  box-shadow:inset 0 3px #fff6da,0 4px #29231d38;
+}
+.cafe-scenery{position:absolute;inset:0;letter-spacing:normal}
+.cafe-menu,.cafe-station,.cafe-window,.cafe-pass{position:absolute}
+.cafe-menu{
+  left:3%;top:13%;width:24%;height:71%;padding:4px 6px 3px;
+  color:var(--cream);background:var(--accent-dark);border:2px solid var(--ink);
+  box-shadow:inset 0 0 0 1px var(--highlight),2px 3px #49382752;
+  font-size:clamp(7px,1.1vw,15px);overflow:hidden;
+}
+.cafe-menu-number{margin-right:4px;color:var(--highlight);font-weight:900}
+.cafe-menu strong{font-weight:850}
+.cafe-menu ul{
+  margin:4px 0 0;padding:3px 0 0;list-style:none;
+  font-size:.82em;line-height:1.24;border-top:1px solid #fff3ca67;
+}
+.cafe-menu li+li{margin-top:2px}
+.cafe-pass{
+  left:31%;right:31%;top:16%;bottom:7%;
+  background:linear-gradient(#334047 0 57%,#756b60 58% 80%,#4f4b40 81%);
+  border:3px solid var(--ink);box-shadow:2px 3px #49382766;
+}
+.cafe-canopy{
+  position:absolute;z-index:1;left:-4%;right:-4%;top:-9%;height:28%;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 12%,var(--highlight) 13% 24%);
+  border:2px solid var(--ink);box-shadow:0 3px #251e1a72;
+  clip-path:polygon(3% 0,97% 0,100% 100%,0 100%);
+}
+.cafe-shelf{
+  position:absolute;left:12%;right:12%;top:44%;height:5%;border-bottom:3px solid #ae8860;
+  display:flex;justify-content:space-around;align-items:end;
+}
+.cafe-shelf i{width:9%;aspect-ratio:1;background:#eee0be;border:1px solid #655e4f;border-radius:1px 1px 2px 2px}
+.cafe-shelf i:nth-child(even){background:var(--highlight)}
+.cafe-cooktop{
+  position:absolute;left:8%;right:8%;bottom:11%;height:21%;
+  background:#b9b8a5;border:2px solid #525b5c;display:flex;align-items:center;justify-content:space-around;
+}
+.cafe-cooktop i{width:17%;height:48%;background:#484d48;border:1px solid #6f7665;border-radius:35%}
+.cafe-station{
+  right:4%;top:19%;width:21%;height:63%;
+  text-align:center;color:var(--ink);font-size:clamp(7px,1vw,13px);font-weight:850;
+  background:#f9ebc7;border:2px solid var(--ink);box-shadow:2px 3px #49382752;
+}
+.cafe-station span{display:block;padding:2px 0;background:var(--highlight);border-bottom:1px solid var(--ink)}
+.station-appliance{position:absolute;inset:38% 14% 11%;background:#526569;border:2px solid #3b4644;border-radius:2px}
+.station-appliance i{position:absolute;bottom:15%;width:16%;height:30%;background:#e1aa57;border:1px solid #433931;left:13%}
+.station-appliance i:nth-child(2){left:42%;background:#e4dfb9}
+.station-appliance i:nth-child(3){left:69%;background:#7faf7e}
+.kettle .station-appliance{background:#7f5366}
+.coffee .station-appliance{background:#405d70}
+.juice .station-appliance{background:#6a935c}
+.cafe-window{right:2%;top:5%;left:75%;bottom:9%;background:#a5ccca}
+.cafe-window i{height:100%;width:1px;display:inline-block;margin-left:22%;background:#627d77}
+.cafe-kitchen-effects{
+  position:absolute;z-index:2;left:46%;bottom:22%;width:12%;height:31%;pointer-events:none;
+}
+.cafe-kitchen-effects:not(.grill){left:82%;bottom:24%;width:7%}
+.cafe-kitchen-effects i{
+  position:absolute;bottom:0;width:9%;aspect-ratio:1;background:#fff8e280;border-radius:2px;
+  animation:cafe-steam 1.8s ease-out infinite;
+}
+.cafe-kitchen-effects i:nth-child(1){left:23%}
+.cafe-kitchen-effects i:nth-child(2){left:50%;animation-delay:-.6s}
+.cafe-kitchen-effects i:nth-child(3){left:73%;animation-delay:-1.2s}
+@keyframes cafe-steam{
+  0%{transform:translateY(0) scale(.7);opacity:0}
+  18%{opacity:.8}
+  100%{transform:translateY(-26px) translateX(5px) scale(1.65);opacity:0}
+}
+.cafe-shutter{
+  position:absolute;inset:15% 0 0;z-index:1;
+  background:repeating-linear-gradient(0deg,#bcae9b 0 5px,#827a70 6px 7px);
+  border-top:2px solid #584b3e;
+}
+.room-view .cafe-room .cafe-service-desk{
+  left:50%;top:38%;width:51%;height:11%;
+  background:repeating-linear-gradient(90deg,var(--accent-dark) 0 29px,var(--accent) 30px 31px);
+  border:2px solid var(--ink);
+  border-top:5px solid var(--wood);
+  box-shadow:inset 0 3px var(--highlight),0 4px #31271e65;
+}
+.cafe-service-desk .cafe-register,.cafe-service-desk .cafe-tray-stack,.cafe-pickup-mark{position:absolute}
+.cafe-register{
+  top:10%;left:6%;width:11%;height:53%;background:#526163;border:2px solid #2c3b3c;border-radius:2px;
+}
+.cafe-register i{position:absolute;inset:14% 21% auto;width:58%;height:31%;background:#b5d781;border:0}
+.cafe-tray-stack{right:6%;top:14%;width:13%;height:50%;display:grid;gap:2px;align-content:center}
+.cafe-tray-stack i{width:100%;height:3px;background:#c2caab;border:1px solid #626c59}
+.cafe-pickup-mark{right:23%;bottom:8%;color:var(--cream);text-transform:uppercase;font-weight:800;font-size:clamp(6px,.87vw,12px)}
+.cafe-queue-lane{
+  position:absolute;top:48%;left:34%;width:32%;height:24%;pointer-events:none;
+  border:1px dashed #8e663f94;background:#fff2c927;
+}
+.cafe-queue-lane i{
+  position:absolute;left:46%;top:72%;width:8%;height:9%;background:var(--accent-dark);opacity:.44;
+  clip-path:polygon(50% 0,100% 100%,50% 67%,0 100%);
+}
+.cafe-queue-lane i:nth-child(2){top:52%}
+.cafe-queue-lane i:nth-child(3){top:32%}
+.cafe-queue-lane i:nth-child(4){top:12%}
+.cafe-serving{
+  position:absolute;z-index:2;top:37%;left:60%;width:7%;height:8%;pointer-events:none;
+  animation:cafe-handoff 4.4s ease-in-out infinite;
+}
+.cafe-serving-busy{animation-duration:2.8s}
+.cafe-serving i,.cafe-serving b{position:absolute;display:block}
+.cafe-serving i{left:0;right:0;bottom:23%;height:22%;background:#f6c67e;border:1px solid var(--ink);border-radius:2px}
+.cafe-serving b{left:36%;bottom:38%;width:31%;height:19%;border-radius:35%;background:#a45b38;border-top:2px solid #eab964}
+@keyframes cafe-handoff{
+  0%,12%{transform:translate(-50%,-38%);opacity:0}
+  23%{opacity:1}
+  51%,68%{transform:translate(11%,23%);opacity:1}
+  84%,100%{transform:translate(11%,40%);opacity:0}
+}
+.room-view .cafe-room .seat{
+  background:var(--seat);border-color:var(--accent-dark);
+  box-shadow:inset 0 2px var(--highlight),0 2px #463127;
+}
+.room-view .cafe-room .dining-table{
+  border-color:var(--ink);background:var(--wood);
+  box-shadow:inset 0 0 0 2px var(--highlight),0 4px var(--accent-dark);
+}
+.room-view .room-garden .dining-table{border-radius:43%}
+.room-view .room-cblock .dining-table{border-radius:8%}
+.room-view .room-arch .dining-table{border-radius:4%;background:repeating-linear-gradient(90deg,var(--wood) 0 12px,#a47852 13px 14px)}
+.room-view .cafe-room .room-rug{background:var(--accent);border-color:var(--highlight)}
+.room-view .cafe-room .counter-spot,.room-view .cafe-room .exit{
+  background:var(--accent-dark);border-color:var(--highlight);box-shadow:0 2px var(--ink);
+}
+.room-view .cafe-room .counter-spot:hover,.room-view .cafe-room .exit:hover{background:var(--accent)}
+.room-view .cafe-room .activity-queueing{
+  animation:cafe-shuffle 4.8s ease-in-out infinite;
+  animation-delay:var(--beat);
+}
+@keyframes cafe-shuffle{
+  0%,42%,100%{translate:0 0}
+  53%,76%{translate:0 -3px}
+}
+.room-view .cafe-room .activity-eating .arm{animation-delay:var(--beat)}
+.room-view .cafe-room .activity-cooking .head{
+  background:linear-gradient(0deg,var(--skin) 49%,#f9f5df 50% 89%,#c9cee0 90%);
+}
+.room-view .cafe-room .activity-cooking .arm{animation:prep-meal .75s ease-in-out infinite alternate}
+@keyframes prep-meal{from{rotate:-26deg}to{rotate:68deg}}
+@media(max-width:510px){
+  .cafe-menu{left:2%;width:28%;top:9%;height:83%;padding:2px 3px}
+  .cafe-menu ul{margin-top:2px;padding-top:1px}
+  .cafe-menu li+li{margin-top:1px}
+  .cafe-station{right:3%;top:14%;width:23%}
+  .cafe-pass{left:33%;right:30%}
+  .cafe-pickup-mark{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .cafe-kitchen-effects,.cafe-serving{display:none}
+  .room-view .cafe-room .activity-queueing,.room-view .cafe-room .activity-cooking .arm{animation:none}
+}

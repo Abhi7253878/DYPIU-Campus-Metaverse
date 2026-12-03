@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+
+# Local submission copy and superseded assets
+/DYPIU_Campus_Metaverse_Capstone_Report.pdf
+/campus-reference.png
+/cafeteria-data.json
+/crowd-samples.csv
