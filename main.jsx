@@ -223,6 +223,7 @@ function App() {
   const [help,setHelp] = useState(false);
   const [destinations,setDestinations] = useState(false);
   const [zoom,setZoom] = useState(false);
+  const [fullscreen,setFullscreen] = useState(false);
   const [moving,setMoving] = useState(false);
   const [heading,setHeading] = useState('down');
   const animationState = useRef({moving:false,heading:'down'});
@@ -231,6 +232,8 @@ function App() {
   const sprint = useRef(false);
   const blockedInput = useRef(false);
   blockedInput.current = timeEditor || help || result || destinations;
+  const app = useRef(null);
+  const nativeFullscreen = useRef(false);
   const map = useRef(null);
   const viewport = useRef(null);
   const lastRoom = useRef(null);
@@ -416,6 +419,39 @@ function App() {
     }
   },[room]);
 
+  useEffect(()=>{
+    function syncFullscreen() {
+      if (document.fullscreenElement===app.current) {
+        nativeFullscreen.current = true;
+        setFullscreen(true);
+      } else if (nativeFullscreen.current) {
+        nativeFullscreen.current = false;
+        setFullscreen(false);
+      }
+    }
+    document.addEventListener('fullscreenchange',syncFullscreen);
+    return ()=>document.removeEventListener('fullscreenchange',syncFullscreen);
+  },[]);
+
+  async function toggleFullscreen() {
+    const element = app.current;
+    if (fullscreen) {
+      if (document.fullscreenElement===element) {
+        await document.exitFullscreen();
+      } else {
+        setFullscreen(false);
+      }
+      return;
+    }
+
+    // Some mobile browsers only support fullscreen video. The CSS layout works there too.
+    setFullscreen(true);
+    if (document.fullscreenEnabled && element?.requestFullscreen) {
+      try { await element.requestFullscreen(); } catch {}
+    }
+    element?.scrollTo({top:0});
+  }
+
   function chooseDestination(place) {
     setDestinations(false);
     if (!started) startExploring();
@@ -464,7 +500,7 @@ function App() {
     ? Math.min(paths.length,8+Math.floor(places.reduce((sum,place)=>sum+(cafeAt(place.id,minute)?.crowd||0),0)/11))
     : 3;
 
-  return <div className={'app '+(room?'room-view':'reference-view')+(night?' after-dark':'')}>
+  return <div ref={app} className={'app '+(room?'room-view':'reference-view')+(night?' after-dark':'')+(fullscreen?' fullscreen-active':'')}>
     {room && <header>
       <div><h1>DYPIU Campus</h1></div>
       <div className="header-time">{timeLabel(minute)}</div>
@@ -568,6 +604,7 @@ function App() {
             <button className="quiet" onClick={()=>setTimeEditor(true)}>Clock <b>{timeLabel(minute)}</b></button>
             {!room && <button className="quiet zoom-button" aria-pressed={zoom} onClick={()=>setZoom(value=>!value)}>{zoom?'Fit map':'Zoom map'}</button>}
             {cafe && watchVisible && <a className="quiet details-link" href="#place-details">Wait details</a>}
+            <button className="quiet fullscreen-button" type="button" aria-pressed={fullscreen} onClick={toggleFullscreen}>{fullscreen?'Exit fullscreen':'Fullscreen'}</button>
             <button className="quiet" onClick={()=>setHelp(true)}>Help</button>
           </div>
           <div className="touch-controls">

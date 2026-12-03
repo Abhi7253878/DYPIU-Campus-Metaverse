@@ -23,16 +23,14 @@ Open the local URL printed by Vite. The dev and production build scripts regener
 
 ## Show the dataset and prediction
 
-Run `python show_prediction.py` to see the rows and calculation for Cafeteria 1 at 12:45. Use `--cafe C2 --time 10:48` for another example or add `--all` to print the full dataset. The script recalculates the forecast and checks it against the JSON used by the game.
+Run `python show_prediction.py` for a short dataset sample and one worked prediction. Use `--cafe C2 --time 10:48` for another example or `--all` for the full CSV.
 
-## Change rush hours
-
-Edit `RUSH_WINDOWS` in `data/generate_data.py`. Each window specifies a label, start and end in minutes after midnight, and crowd strength. Adjust capacity or parallel counters in `CAFETERIAS`.
-
-Run `python data/generate_data.py` again. It writes `data/cafeteria_dataset.csv` and `data/predictions.json`. Vite imports the JSON directly. The dataset is synthetic and the predictions model simulated orders.
+The Python code uses basic supervised learning. It fits a straight line to queue length (input) and wait minutes (label) for each cafeteria using `statistics.linear_regression`. The CSV is synthetic. Running `python data/generate_data.py` fits the models and updates `data/predictions.json` for the game, using the existing CSV.
 
 ## Host the site
 
 Run `npm.cmd run build` and publish the contents of `dist` with any static host. The build uses relative asset paths, so it also works under a project subdirectory. For CI-based hosting, configure `npm ci` and `npm run build` with Node.js 22.12 or newer and Python 3, then set `dist` as the publish directory. No environment variables or server endpoints are required.
 
 On phones, **Buildings** opens the destination list, **Zoom map** lets you pan the campus, and the direction pad moves Abhishek. The original map artwork is served as a lossless WebP.
+
+Use **Fullscreen** in the game toolbar for phone play. It uses browser fullscreen when supported and a full-viewport layout on other phones. The direction pad stays available in landscape. **Exit fullscreen** returns to the regular layout.

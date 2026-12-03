@@ -1,87 +1,67 @@
-"""Build the offline cafeteria dataset and five-minute wait predictions."""
+"""Fit a simple linear regression for each cafeteria and export it for React."""
 import csv
 import json
-from math import ceil
 from pathlib import Path
-from random import Random
+from statistics import linear_regression
 
 DATA = Path(__file__).resolve().parent
-OPENS, CLOSES, SLOT = 420, 1140, 5
-TIMES = range(OPENS, CLOSES + 1, SLOT)
-# Capacity, parallel counters, queue turnover time and lunch utilization.
-CAFETERIAS = {
-    "C1": ("Cafeteria 1", 120, 5, 94, .94),
-    "C2": ("Cafeteria 2", 60, 3, 100, .88),
-    "C3": ("Cafeteria 3", 45, 3, 99, .78),
-    "C4": ("Cafeteria 4", 40, 2, 93, .74),
-}
+CAFETERIAS = {"C1": 120, "C2": 60, "C3": 45, "C4": 40}
 RUSH_WINDOWS = [
-    {"label": "Morning bump", "start": 510, "end": 570, "strength": .23},
-    {"label": "Break rush", "start": 645, "end": 690, "strength": .51},
-    {"label": "Lunch rush", "start": 750, "end": 840, "strength": .86},
-    {"label": "Evening snack", "start": 960, "end": 1020, "strength": .36},
+    {"label": "Morning bump", "start": 510, "end": 570},
+    {"label": "Break rush", "start": 645, "end": 690},
+    {"label": "Lunch rush", "start": 750, "end": 840},
+    {"label": "Evening snack", "start": 960, "end": 1020},
 ]
+OPENS, CLOSES, SLOT = 420, 1140, 5
 
 
-def raw_wait_minutes(queue, service_sec, counters):
-    return min(25, max(2, ceil(queue * service_sec / (60 * counters))))
+def load_rows():
+    with (DATA / "cafeteria_dataset.csv").open(newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
 
 
-def neighboring_rows(rows, index):
-    return rows[max(index - 1, 0):index + 2]
+def fit_wait(rows):
+    queues = [int(row["queue_length"]) for row in rows]
+    waits = [int(row["wait_minutes"]) for row in rows]
+    return linear_regression(queues, waits)  # slope and intercept
 
 
-def raw_rows(cafeteria_id, rng):
-    _, capacity, counters, service, utilization = CAFETERIAS[cafeteria_id]
-    for minute in TIMES:
-        active = next((w for w in RUSH_WINDOWS if w["start"] <= minute < w["end"]), None)
-        intensity = .11
-        if active:
-            phase = (minute - active["start"]) / (active["end"] - active["start"])
-            intensity += active["strength"] * (1 - abs(2 * phase - 1) * .5)
-        crowd = max(1, min(capacity, round(capacity * (intensity * utilization + rng.uniform(-.035, .035)))))
-        queue = min(crowd, max(1, round(crowd * (.20 + intensity * .45))))
-        service_sec = service + rng.randint(-9, 9)
-        wait = raw_wait_minutes(queue, service_sec, counters)
-        yield dict(cafeteria_id=cafeteria_id, time_minutes=minute, hour=minute // 60,
-                   crowd_count=crowd, queue_length=queue, avg_service_sec=service_sec,
-                   wait_minutes=wait, is_rush=bool(active and active["strength"] >= .5))
+def predict_wait(queue, slope, intercept):
+    return max(2, min(25, round(slope * queue + intercept)))
 
 
-def predict(rows):
-    slots = {}
-    for index, row in enumerate(rows):
-        nearby = neighboring_rows(rows, index)
-        wait = round(sum(item["wait_minutes"] for item in nearby) / len(nearby))
-        slots[row["time_minutes"]] = dict(crowd=row["crowd_count"], queue=row["queue_length"],
-                                         wait=wait, rush=row["is_rush"])
-    for minute, slot in slots.items():
-        horizon = (future for future in range(minute, minute + 61, SLOT) if future in slots)
-        best = min(horizon, key=lambda future: slots[future]["wait"])
-        slot["bestOrderTime"] = f"{best // 60:02d}:{best % 60:02d}"
-        slot["saveMinutes"] = slot["wait"] - slots[best]["wait"]
-    return slots
+def clock(minute):
+    return f"{minute // 60:02d}:{minute % 60:02d}"
 
 
 def main():
-    rng = Random(460)
-    all_rows = []
-    predictions = {}
-    print("Café   Slots   Peak crowd   Max predicted wait")
-    for cafe_id, (name, capacity, _, _, _) in CAFETERIAS.items():
-        rows = list(raw_rows(cafe_id, rng))
-        all_rows.extend(rows)
-        slots = predict(rows)
-        predictions[cafe_id] = dict(name=name, capacity=capacity, slots=slots)
-        print(f"{cafe_id:4}   {len(rows):5}   {max(s['crowd'] for s in slots.values()):10}   "
-              f"{max(s['wait'] for s in slots.values()):18} min")
+    rows = load_rows()
+    cafes = {}
+    for cafe_id, capacity in CAFETERIAS.items():
+        samples = [row for row in rows if row["cafeteria_id"] == cafe_id]
+        slope, intercept = fit_wait(samples)
+        slots = {}
+        for row in samples:
+            queue = int(row["queue_length"])
+            slots[int(row["time_minutes"])] = {
+                "crowd": int(row["crowd_count"]),
+                "queue": queue,
+                "wait": predict_wait(queue, slope, intercept),
+                "rush": row["is_rush"] == "True",
+            }
 
-    with (DATA / "cafeteria_dataset.csv").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, all_rows[0].keys())
-        writer.writeheader()
-        writer.writerows(all_rows)
-    result = dict(opens=OPENS, closes=CLOSES, slotMinutes=SLOT,
-                  cafeterias=predictions, rushWindows=RUSH_WINDOWS)
+        # The app uses the same forecasts to recommend a slot in the next hour.
+        for minute, slot in slots.items():
+            upcoming = (time for time in range(minute, minute + 61, SLOT) if time in slots)
+            best = min(upcoming, key=lambda time: slots[time]["wait"])
+            slot["bestOrderTime"] = clock(best)
+            slot["saveMinutes"] = slot["wait"] - slots[best]["wait"]
+
+        cafes[cafe_id] = {"name": f"Cafeteria {cafe_id[1:]}", "capacity": capacity, "slots": slots}
+        print(f"{cafe_id}: {len(samples)} rows, wait = {slope:.3f} x queue + {intercept:.3f}")
+
+    result = {"opens": OPENS, "closes": CLOSES, "slotMinutes": SLOT,
+              "cafeterias": cafes, "rushWindows": RUSH_WINDOWS}
     (DATA / "predictions.json").write_text(json.dumps(result, separators=(",", ":")) + "\n",
                                            encoding="utf-8")
 

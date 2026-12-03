@@ -184,3 +184,60 @@
 }
 .counter-timing strong{font-size:1.2em;font-variant-numeric:tabular-nums}
 .counter-timing span{font-size:.86em}
+
+/* Fill the playable viewport even on mobile browsers without the Fullscreen API. */
+.app.fullscreen-active{
+  position:fixed;inset:0;z-index:1000;
+  width:100%;height:100%;height:100dvh;max-width:none;margin:0;
+  overflow:auto;overscroll-behavior:contain;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  box-sizing:border-box;background:#0e1727;
+}
+.fullscreen-active header{display:none}
+.reference-view.fullscreen-active main,.room-view.fullscreen-active main{display:block}
+.reference-view.fullscreen-active .world-panel,.room-view.fullscreen-active .world-panel{
+  display:flex;flex-direction:column;position:relative;
+  min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  width:100%;max-width:none;border:0;border-radius:0;margin:0;
+}
+.fullscreen-active .map-viewport{
+  flex:1;min-height:0;display:grid;place-items:center;
+}
+.fullscreen-active .map-viewport.map-zoomed{display:block}
+.fullscreen-active .map-viewport:not(.map-zoomed) .world{
+  width:min(100%,calc((100dvh - 125px) * 1.7));
+}
+.fullscreen-active .world-footer{flex:none}
+.fullscreen-active aside{max-width:850px;margin:12px auto;position:static}
+.fullscreen-active .fullscreen-button[aria-pressed=true]{
+  color:#09252a;background:#86e2ce;border-color:#9befdd;
+}
+@media(max-width:760px){
+  .fullscreen-active .world-guidance{display:none}
+  .fullscreen-active .game-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fullscreen-active .game-actions .quiet{font-size:.76rem;padding:4px 3px}
+  .fullscreen-active .world-footer{padding-bottom:8px}
+  .fullscreen-active .touch-controls{display:flex;justify-content:space-between;gap:8px}
+  .fullscreen-active .touch-pad{display:grid;width:auto;grid-template:repeat(2,44px)/repeat(3,44px);gap:3px}
+  .fullscreen-active .touch-pad button{width:44px;height:44px;touch-action:none}
+  .fullscreen-active .touch-pad button:first-child{grid-column:2}
+  .fullscreen-active .touch-pad button:nth-child(2){grid-column:1}
+  .fullscreen-active .touch-interact{min-height:44px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  .fullscreen-active .world-panel{min-height:100%}
+  .fullscreen-active .map-viewport:not(.map-zoomed) .world{
+    width:min(100%,calc((100dvh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.74));
+  }
+  .fullscreen-active .panel-title{display:none}
+  .fullscreen-active .world-footer{display:block;padding:5px 8px}
+  .fullscreen-active .world-guidance{display:none}
+  .fullscreen-active .game-actions{display:flex;flex-wrap:nowrap;justify-content:center;overflow-x:auto}
+  .fullscreen-active .game-actions .quiet{min-height:36px;white-space:nowrap}
+  .fullscreen-active .touch-controls{
+    position:absolute;z-index:9;bottom:53px;left:8px;right:8px;align-items:flex-end;
+    pointer-events:none;
+  }
+  .fullscreen-active .touch-pad,.fullscreen-active .touch-interact{pointer-events:auto}
+  .fullscreen-active .touch-pad button{background:#203652e8}
+}
